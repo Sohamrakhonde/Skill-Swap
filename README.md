@@ -1,6 +1,6 @@
 # SkillSwap
 
-A responsive, local-first peer skill exchange prototype for the SkillSwap hackathon brief. No sign-in or backend setup is needed. Demo data is saved in the browser using localStorage.
+A responsive peer skill exchange prototype for the SkillSwap hackathon brief. It runs locally with browser storage, or can sync the shared demo state across devices with Supabase. See [DATABASE_SETUP.md](DATABASE_SETUP.md) for setup.
 
 ## Run locally
 
@@ -21,10 +21,14 @@ Publish this folder as a static site with GitHub Pages, Netlify, Vercel, or anot
 - Switch demo members with the selector in the header.
 - The initial state includes a booked session that started one hour ago, so the mentor completion and credit earning flow can be demonstrated immediately.
 - The demo reset control is in the Wallet view.
-- Browser storage is per browser and device; this prototype does not sync data between visitors.
+- Without Supabase configuration, browser storage is per browser and device. Supabase setup enables a shared demo state; see [DATABASE_SETUP.md](DATABASE_SETUP.md).
 
 
 See [DEMO_GUIDE.md](DEMO_GUIDE.md) for a rubric-aligned presentation walkthrough and self-check.
+
+## Database
+
+Run `supabase/schema.sql` in Supabase and add your project URL and publishable/anon key to `supabase-config.js`. The browser key is public by design; never put a service-role key in the site. See [DATABASE_SETUP.md](DATABASE_SETUP.md) for setup and demo data limitations.
 
 ## Publish with GitHub Pages
 
